@@ -101,7 +101,7 @@ addEventListener('load', () => document.querySelectorAll('.view[data-view="exper
     /<\|[^>]*\|>|\[\/?inst\]|^\s*(system|assistant)\s*:/m,
     /<\/?[a-z][^>]*>|javascript:/
   ];
-  var campos=[].slice.call(form.querySelectorAll('input[type=text]:not([name=_honey]),input[type=email],textarea'));
+  var campos=[].slice.call(form.querySelectorAll('input[type=text],input[type=email],textarea'));
   campos.forEach(function(c){c.addEventListener('input',function(){c.setCustomValidity('')})});
   form.addEventListener('submit',function(e){
     for(var i=0;i<campos.length;i++){
@@ -120,19 +120,32 @@ if(f.length<2||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)'
 addEventListener('load',function(){f.forEach(function(x){x.loading='eager'})});
 setInterval(function(){if(document.hidden)return;f[i].classList.remove('on');i=(i+1)%f.length;f[i].classList.add('on')},5000);})();
 
-/* formulario: freno propio contra bots y envíos repetidos, además del reCAPTCHA de FormSubmit */
+/* formulario: freno propio contra bots y envíos repetidos, además del filtro de spam del servicio */
 (function(){
   var form=document.querySelector('form.cotiza');if(!form)return;
-  var campo=form.querySelector('input[type=text]:not([name=_honey])'),miel=form.querySelector('[name=_honey]'),inicio=0;
+  var campo=form.querySelector('input[type=text]'),miel=form.querySelector('[name=botcheck]'),inicio=0;
   form.addEventListener('input',function(){if(!inicio)inicio=Date.now()});
   function frenar(e,texto,ms){e.preventDefault();campo.setCustomValidity(texto);campo.reportValidity();setTimeout(function(){campo.setCustomValidity('')},ms)}
   form.addEventListener('submit',function(e){
     if(e.defaultPrevented)return;
     var ahora=Date.now(),ultimo=0;
     try{ultimo=+localStorage.getItem('envio')||0}catch(_){}
-    if(miel&&miel.value){e.preventDefault();return}
+    if(miel&&miel.checked){e.preventDefault();return}
     if(!inicio||ahora-inicio<3000)return frenar(e,'Esperá unos segundos y volvé a enviar.',3000);
     if(ahora-ultimo<60000)return frenar(e,'Ya enviaste un pedido. Esperá un minuto para mandar otro.',60000-(ahora-ultimo));
     try{localStorage.setItem('envio',ahora)}catch(_){}
   });
+})();
+
+/* formulario: la fecha se elige con calendario y llega siempre como dd/mm/aaaa */
+(function(){
+  var form=document.querySelector('form.cotiza'),f=form&&form.querySelector('[name=Inicio]');if(!f)return;
+  var d=new Date();f.min=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  form.addEventListener('formdata',function(e){if(f.value)e.formData.set('Inicio',f.value.split('-').reverse().join('/'))});
+})();
+
+/* formulario: los módulos elegidos llegan en una sola línea */
+(function(){
+  var form=document.querySelector('form.cotiza');if(!form)return;
+  form.addEventListener('formdata',function(e){var m=e.formData.getAll('Módulos[]');if(!m.length)return;e.formData.delete('Módulos[]');e.formData.set('Módulos',m.join(', '))});
 })();

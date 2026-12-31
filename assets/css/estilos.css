@@ -1502,5 +1502,26 @@ html body footer.pie .pie-base li{margin:0}
 /* Franja inferior: © a la izquierda; menú agrupado al otro extremo, con separación pareja */
 html body footer.pie .pie-base ul{flex:0 1 auto;justify-content:flex-start;gap:.5rem 2rem;padding:0}
 @media(max-width:600px){html body footer.pie .pie-base ul{flex-basis:100%;gap:.5rem 1.25rem}}
+html body .cotiza input[type=date]{width:100%;box-sizing:border-box;font:inherit;font-weight:400;font-size:1rem;color:#142031;background:#fff;border:1px solid #142031;border-radius:2px;padding:.65rem .75rem}
+/* Correo escrito (sin enlace) */
+html body main .view .nx .correo-txt{display:inline-flex;align-items:center;gap:.5rem;user-select:all;overflow-wrap:anywhere}
+html body main .view .nx .correo-txt svg{width:1.25rem;height:1.25rem;flex:none;fill:currentColor}
+html body main .view .nx-hero .perfil-correo{user-select:all;overflow-wrap:anywhere}
+html body main .view .nx .nx-datos .correo-txt,html body main .view .nx .nx-datos .correo-txt>span{font:inherit;font-size:1.125rem;font-weight:600;color:#fff;margin:0}
+html body main .view[data-view="contacto"] .nx ul.nx-datos li .correo-txt,html body main .view[data-view="contacto"] .nx ul.nx-datos li .correo-txt>span{font-size:1.125rem!important;line-height:1.5!important}html body main .view[data-view="contacto"] .nx ul.nx-datos{align-items:center}
+/* Acerca: correo y LinkedIn con la misma presentación que en Contacto */
+html body main .view[data-view="acerca"] .nx-hero ul.perfil-datos{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 2rem;list-style:none;margin:1.25rem 0 0;padding:0}
+html body main .view[data-view="acerca"] .nx-hero ul.perfil-datos li{margin:0;padding:0;border:0}
+html body main .view[data-view="acerca"] .nx-hero ul.perfil-datos :is(a,.correo-txt){display:inline-flex;align-items:center;gap:.5rem;color:#fff;text-decoration:none;font-weight:600;font-size:1.125rem!important;line-height:1.5!important}
+html body main .view[data-view="acerca"] .nx-hero ul.perfil-datos .correo-txt>span{font:inherit;margin:0;color:inherit}
+html body main .view[data-view="acerca"] .nx-hero ul.perfil-datos svg{width:1.25rem;height:1.25rem;flex:none;fill:#fff}
+html body main .view[data-view="acerca"] .nx .nx-hero ul.perfil-datos li .correo-txt,html body main .view[data-view="acerca"] .nx .nx-hero ul.perfil-datos li .correo-txt>span,html body main .view[data-view="acerca"] .nx-hero ul.perfil-datos li .correo-txt>span{font-size:1.125rem!important;line-height:1.5!important}
+/* Método: número, palabra y después el ícono */
+html body main .view section.method ol.flow>li{display:flex!important;flex-wrap:wrap;align-items:center;align-content:flex-start;column-gap:.625rem!important}
+html body main .view section.method ol.flow>li::before{order:1;width:auto}
+html body main .view section.method ol.flow>li>b{order:2;margin:0}
+html body main .view section.method ol.flow>li>svg.paso-ic{order:3;margin:0!important;flex:none}
+html body main .view section.method ol.flow>li>span{order:4;flex:0 0 100%}
+html body .cotiza input[name=botcheck]{display:none!important}
 
 [id^="serv-"]{scroll-margin-top:5.5rem}

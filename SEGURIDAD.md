@@ -1,16 +1,17 @@
 # Seguridad
 
-Sitio estático en GitHub Pages con un formulario que envía por FormSubmit. No tiene servidor propio, base de datos, usuarios, pagos ni subida de archivos.
+Sitio estático en GitHub Pages con un formulario que envía por Web3Forms. No tiene servidor propio, base de datos, usuarios, pagos ni subida de archivos.
 
 ## Qué se aplica
 
 - Sin claves ni contraseñas en los archivos.
 - Sin scripts ni fuentes de terceros.
+- La clave de acceso de Web3Forms está en el formulario: es pública por diseño.
 - Política de contenido (CSP) y de referencia en cada página.
 - El sitio no muestra texto escrito por visitantes.
 - El formulario limita el largo de los campos, limpia caracteres invisibles, filtra texto sospechoso y tiene un campo trampa contra bots.
 - Freno propio en el navegador: no envía antes de 3 segundos de empezar a escribir ni dos pedidos en el mismo minuto.
-- reCAPTCHA de FormSubmit, activado por defecto (no desactivar con `_captcha`). Comprobar que aparezca al publicar.
+- Filtrado de spam de Web3Forms con su campo trampa (`botcheck`). No hay CAPTCHA visible.
 
 ## Ajustes en GitHub
 
