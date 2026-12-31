@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+       <loc>https://royarvide2026.github.io/portfolio.consultor/index.html</loc>
+       <lastmod>2026-12-31T02:41:24+00:00</lastmod>
+       <priority>1.0000</priority>
+  </url>
+  <url>
+       <loc>https://royarvide2026.github.io/portfolio.consultor/servicios.html</loc>
+       <lastmod>2026-12-31T02:41:22+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://royarvide2026.github.io/portfolio.consultor/acerca.html</loc>
+       <lastmod>2026-12-31T02:41:22+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://royarvide2026.github.io/portfolio.consultor/contacto.html</loc>
+       <lastmod>2026-12-31T02:41:24+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://royarvide2026.github.io/portfolio.consultor/experiencia.html</loc>
+       <lastmod>2026-12-31T02:41:22+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://royarvide2026.github.io/portfolio.consultor/cotizacion.html</loc>
+       <lastmod>2026-12-31T02:41:22+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+</urlset>
