@@ -149,3 +149,13 @@ setInterval(function(){if(document.hidden)return;f[i].classList.remove('on');i=(
   var form=document.querySelector('form.cotiza');if(!form)return;
   form.addEventListener('formdata',function(e){var m=e.formData.getAll('Módulos[]');if(!m.length)return;e.formData.delete('Módulos[]');e.formData.set('Módulos',m.join(', '))});
 })();
+
+/* formulario: después de enviar, al volver atrás aparece vacío */
+(function(){
+  var form=document.querySelector('form.cotiza');if(!form)return;
+  form.addEventListener('formdata',function(){try{sessionStorage.setItem('cz-enviado','1')}catch(_){}});
+  addEventListener('pageshow',function(){setTimeout(function(){
+    try{if(!sessionStorage.getItem('cz-enviado'))return;sessionStorage.removeItem('cz-enviado')}catch(_){return}
+    form.reset();
+  },0)});
+})();

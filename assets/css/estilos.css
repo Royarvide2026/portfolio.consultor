@@ -1523,5 +1523,8 @@ html body main .view section.method ol.flow>li>b{order:2;margin:0}
 html body main .view section.method ol.flow>li>svg.paso-ic{order:3;margin:0!important;flex:none}
 html body main .view section.method ol.flow>li>span{order:4;flex:0 0 100%}
 html body .cotiza input[name=botcheck]{display:none!important}
+/* Página de gracias */
+html body main .view.gracias .nx{min-height:calc(100vh - 164px);display:flex;flex-direction:column;justify-content:center}
+html body main .view.gracias a.nx-ir{display:inline-block;background:#f4f6f9;color:#142031;border:0;border-radius:2px;padding:.9rem 1.5rem;font-weight:600;text-decoration:none;margin-top:1rem}
 
 [id^="serv-"]{scroll-margin-top:5.5rem}
